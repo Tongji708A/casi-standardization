@@ -1,0 +1,15 @@
+{
+  "targetID": "DB_No121O10K7",
+  "targetGroup": "DB|O10",
+  "seed": 20261006,
+  "boot": 2000,
+  "original_module": "original_module.py",
+  "dims": [
+    "rim_diam",
+    "height",
+    "max_diam"
+  ],
+  "source_machine": "fourgpu",
+  "source_job": "r260814_sue",
+  "source_attempt": 1
+}

@@ -1,0 +1,23 @@
+{
+ "job": "r260814_sue",
+ "paper": "R260814",
+ "session": "五篇剩余实验执行代理（Claude，Hal-Y9000P，2026-10-06，编排会话派发）",
+ "machine": "fourgpu",
+ "attempt": 1,
+ "launched_at": "2026-10-06 22:15:25",
+ "src": "061-working-paper/R260814-casi-standardization/code/exp_sue",
+ "cmd": "{python} casi_sue.py --zip $RCQ_DATA/ceramicnet-supplement-v1.0.7.zip --out results --workers {workers}",
+ "setup": [],
+ "needs": {
+  "cpu_cores": 8,
+  "ram_gb": 12,
+  "gpus": 0,
+  "gpu_mem_gb": 0,
+  "os": "linux",
+  "est_hours": 1.0,
+  "needs_wsl": false
+ },
+ "decided_by": "fallback",
+ "decision_reason": "（确定性）可立即开跑：空闲约 14 核、246 GB 内存",
+ "launcher": "NAS dispatcher"
+}

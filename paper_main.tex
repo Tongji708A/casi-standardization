@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\emergencystretch=2em
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+
+\title{Curve-anchored form dispersion on a public Sue-ware point-cloud set:\\an exploratory report}
+\author{}
+\date{16 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study reports an exploratory analysis and a subsequent targeted sensitivity analysis of a curve-dispersion pipeline on 917 public Sue-ware point clouds \cite{tatsuda2026}. The analysis used 2{,}000 bootstrap draws. It is not a confirmatory test. A 200-vessel pilot on the same code family had already returned a separation flag and a failed flare check, and the profile extraction used here was not repaired after that pilot. Every loaded cloud yielded a profile. For 21 class-by-label groups with at least eight vessels, the pipeline reports a median root-mean-square deviation from a planar generalized Procrustes mean, divided by that mean's arc length. That number describes the output of this unvalidated extraction pipeline; returning a finite value does not validate its representation of vessel form. Four optional uses of it are not supported on the same evidence. Naming the arc-length bins as rim, wall, and base is not supported. On 461 of 917 clouds the stored start diameter is less than half the stored maximum diameter, and the median start radius among those clouds is 5.05 file units. A log-ratio test of the first bin against the last excludes zero in 5 of 13 groups with at least 15 vessels. That is the code's own flag. Every one of those five intervals is positive, so the first bin is the more dispersed of the two, and the null of the test is not a pure no-difference null. A rule that looks for any bin contrast missed by three size coefficients of variation and by a single-outline elliptic-Fourier distance fires on 2 of 38 pairs, both involving the group that contains a vessel whose maximum diameter is 27.0 times the median of the other members of that group, while 14 pairs go the other way. In a subsequent analysis omitting only that previously identified record, no pair meets the same joint separation criterion, and the converse count is 15. This sensitivity does not establish that the record is erroneous. An injected axisymmetric flare on the largest group ($n=195$) does not move the first-bin index monotonically (Spearman $-0.20$). Simulated cuts are not real sherds; the two rim-only cuts move the first-bin index by $+30.1\%$ and $+22.4\%$. Handmade vessels, real sherds, and a sliding-semilandmark distance were not run. The dispersion table describes the extracted curves and remains sensitive to axis, path, and start errors. It does not justify the stronger claims, and it does not demonstrate a consistent advantage across the tested settings.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Size coefficients of variation have been the usual archaeological summary of standardization \cite{eerkens2001}. Outline methods such as the intravessel distance called DGroup summarize shape from many vertical sections of a whole vessel \cite{klesner2026}. The proposed quantity is a median deviation from a mean curve, normalized by arc length, and reported for fixed arc-length bins. The analysis considers the scope and limitations of this quantity. It can ask whether a curve dispersion is computable on real wheel-thrown pottery, whether arc-length bins differ inside a group, whether any bin contrast is missed by a size coefficient of variation and by a reimplemented outline distance, whether an injected rim flare moves the first bin, and whether simulated cuts leave the number stable. It cannot speak for handmade or asymmetric vessels, for real sherds, for a chronological reading of the file-name codes, or for equivalence with the published DGroup software.
+
+In this run, the curve start is selected algorithmically. The term curve-anchored is only a working label for that algorithmic start. It does not certify an anatomical or geometric anchor, and semantic anchoring has not been validated. This study stays inside the exploratory boundary. The full-library results below describe a single exploratory analysis. In the original coding, the within-group flag is true because five of 13 eligible intervals exclude zero, and the between-group separation count is 2 of 38 pairs. Those flags are not a geometric null result, not evidence about forming stages, and not an independent gain over the size coefficients and the single-outline distance. After the targeted single-record omission described below, the separation count is 0 of 38. Neither coding is a confirmatory test. Section~\ref{sec:value} then says which cost belongs to which optional mechanism, under what condition the descriptive goal is still worth pursuing, and which independent statements remain after those mechanisms are declined.
+
+
+\section{Exploratory analysis and provenance}
+\label{sec:runs}
+
+The analysis comprises a 200-vessel pilot and a later analysis of all 917 loaded point clouds from the same archive. The pilot selected files in sorted path order, retained at most ten vessels per class-by-first-code key, and took the first 200 retained entries. It used 100 bootstrap draws and yielded no within-group log-ratio rows because no analyzed group contained at least 15 vessels. It flagged eight separation pairs and 14 converse pairs; its two-amplitude flare check gave a first-bin Spearman correlation of $-1$. These pilot values are not included in the main estimates.
+
+The change from an azimuthal wave to an axisymmetric flare was specified after inspection of this pilot. The subsequent 917-vessel analysis includes the pilot subset, and the profile extraction was not repaired between analyses. It is therefore neither a held-out validation nor a confirmatory test of a design fixed before all observations.
+
+The full analysis used eight CPU workers, 2{,}000 bootstrap draws, Python 3.11.16, NumPy 2.2.0, and SciPy 1.17.1. The supplied implementation sets NumPy's random-number seed to 20261006, but the historical result does not record the seed and the exact executed source version was not retained. Exact end-to-end reproduction of that historical execution is therefore not certified. A later analysis from the archived profiles reproduces all stored group estimates and intervals, PCA dimensions, and all 38 between-group contrasts, including the 114 bin-test $p$ and $q$ values and both pair classifications, within relative tolerance $10^{-9}$ and absolute tolerance $10^{-12}$. This verifies the downstream analysis from stored curves; it does not attest the historical point-cloud extraction or recover its executed source version. The separate synthetic-curve check described in Section~\ref{sec:synthetic} has no verified execution environment; its absolute values are not pooled with the Sue-ware estimates. The asymmetric-vessel collection was not analyzed.
+
+\section{Data, exclusions, and the quantity that was computed}
+\label{sec:methods}
+
+\subsection{Point clouds and groups}
+
+The archive is the Sue-ware supplement of Tatsuda and colleagues, Zenodo record 18262381, file \path{ceramicnet-supplement-v1.0.7.zip}, released under CC BY 4.0 \cite{tatsuda2026}. The full analysis included 917 clouds. The design text lists five class counts that sum to 922, B 187, DB 130, DBR 155, DC 391, and P 59. The 917 stored profile names have filename prefixes B 186, DB 129, DBR 154, DC 390, and P 58. Each design count is one larger than the corresponding prefix count. No loaded name contains the inverted-cap tag DCFLIP. This study treats the 917 loaded names as the analyzed set and does not invent a reconciliation of the five-vessel gap.
+
+Each cloud has 1{,}024 points. The script estimates a rotation axis as the least-variance principal direction, maps points to radius and height, and takes a section as the longest path of a Euclidean minimum spanning tree in that plane. Before resampling, a uniform running-mean kernel smooths the path, with width $\max(3,\lfloor m/20\rfloor)$ for a path of $m$ points and edge-value padding. This minimum-spanning-tree extraction is a custom, unvalidated heuristic. The endpoint with larger radius is chosen as the start, breaking a tie by height; neither rule certifies an anatomical rim. The section is resampled at 60 equally spaced arc-length nodes, including both endpoints. Three bins are fixed fractions of arc length from the chosen start: $[0,0.2]$, $[0.2,0.6]$, and $[0.6,1]$. Each is interpolated separately at 20 equally spaced nodes including its endpoints, so adjacent bins share their boundary point; they are not disjoint sets of 20 of the original 60 nodes. The code calls these bins rim, wall, and base. This paper calls them bin 1, bin 2, and bin 3, and uses the code names only when pointing at a JSON field. The fractions are fixed arc-length windows, not detected corners, and nothing in this study shows that the same fraction is the same vessel part on a bowl and on a dish lid.
+
+File-name codes (e.g., O10, K35) are used here only as descriptive grouping labels taken from the file names in the data release \cite{tatsuda2026}. No kiln-site, period or chronological meaning is assumed or claimed, and no result depends on one. A group is a vessel class crossed with the first code. Groups with fewer than eight vessels are outside the dispersion tables. The name pattern failed for \texttt{DC\_Np651I25K41} and \texttt{P\_No39510K35}; both are listed in the result JSON and are outside the groups. Ten further vessels fall in six groups below the cutoff: B/C2 (1), B/K159 (2), DB/I25 (1), DC/K159 (2), DC/K35 (1), and P/K14 (3). The 21 retained groups contain 905 vessels.
+
+Coordinates are used as the file stored them. The design describes the unit as approximately a millimetre. No separate metrological calibration was done in this round. Diameters below are in those file units. The reported dispersion is dimensionless, because a distance is divided by an arc length.
+
+\subsection{Dispersion, baselines, and the coded tests}
+
+Within a group, the curves of one bin are centered and rotated to a mean form. The alignment belongs to the generalized Procrustes framework \cite{gower1975}; this implementation permits only translation and proper rotation in the plane, with no scaling or reflection. It therefore retains form, including size, rather than producing scale-free shape. A vessel's deviation is the root-mean-square distance to that mean, divided by the arc length of the mean. The group index is the median deviation. For the scalar in the tables, the code first takes each vessel's unweighted mean deviation over the three bins, then takes the median across vessels. This differs from averaging the three bin medians, the second aggregator in M0. The whole-section index is computed and stored. It is not one of the tested contrasts. No result below is a test of whether the three bins add information beyond the whole-section index.
+
+Three size baselines use the stored dimensions. The start diameter is twice the radius of the first resampled point. Height is the range of the axial coordinate. Maximum diameter is twice the 99th percentile of the radius. The coefficient of variation is the sample standard deviation divided by the mean, with the division by $n-1$ inside the standard deviation. It is a ratio, not a percent. A value of 0.14 is 14 percent if a reader converts it. The outline baseline mirrors the section into a closed contour, computes 20 elliptic-Fourier harmonics using a self-written implementation based on Kuhl and Giardina \cite{kuhl1982}, with code normalization for size, rotation, and starting point, projects the class to enough principal components to keep 95 percent of variance, and takes the mean distance to the group centroid. This is a single-outline reimplementation; citing the underlying algorithm does not certify implementation equivalence or invariance. It is not the published intravessel DGroup, which uses 36 sections of one vessel \cite{klesner2026}. The tables call it the single-outline EFD distance.
+
+The bootstrap percentile interval uses the 2.5 and 97.5 percentiles of 2{,}000 resamples. For CASI, resampling draws vessels from fixed deviations and does not refit the Procrustes mean or its arc-length divisor. For EFD, the class PCA coordinates stay fixed, but each resample draws vessel scores and recomputes the sampled group centroid and mean distance to it. PCA is not refitted. The intervals are conditional on the extracted geometry and these fitted quantities; they do not include extraction or calibration uncertainty. For the coefficients of variation, the resample recomputes the ratio from the stored dimensions. That asymmetry is part of the method. A two-sided bootstrap $p$ is twice the smaller tail of the resampled differences, capped at 1. When every resample has the same sign, the stored $p$ is 0. Six of the 114 bin tests have a stored $p$ of 0. That is the code's boundary value, not a continuity-corrected $p$.
+
+The coded within-group test, called H1 in the design, is restricted to groups with at least 15 vessels. It forms the log of the ratio of the bin-1 median to the bin-3 median and asks whether the percentile interval excludes 0. The code sets its flag if any such interval excludes 0, on either side, with no correction across groups. Bin 1 is one fifth of the section and bin 3 is two fifths, and each deviation is divided by its own mean arc length. Equal absolute noise therefore does not imply a log ratio of 0. The flag is not a test against that geometric baseline. The geometric baseline was not computed in the main analysis.
+
+The coded between-group rule, called H2 in the design, looks at every pair of retained groups inside one class (38 pairs). Benjamini--Hochberg $q$ values are computed on the 114 bin tests only (38 pairs times three bins). A pair is counted as a separation if at least one bin has $q<0.05$ and every size-coefficient interval and the EFD interval contain 0. A pair is counted as converse if a size coefficient or the EFD distance has an interval excluding 0 and no bin has $q<0.05$. ``Interval contains 0'' is not an equivalence test. The rule can fire because a baseline interval is wide.
+
+The flare check, M3, uses the largest group, DC/O10, all 195 members, at amplitudes 0, 0.5, 1, 2, and 4. The deformation actually executed is the revised one: an axisymmetric radial flare of the upper 20 percent of height, with a vessel-specific standard normal draw held fixed across amplitudes. The design asked for a Spearman correlation of $+1$ between amplitude and the bin-1 index, and for a maximum relative change of the bin-3 index of at most 10 percent. The design-fork check, M0, uses the first 60 members of that same group, not all 195. The cut check, M4, uses the full group of 195. A sector cut keeps a random azimuthal fraction before the rotational projection. The cut labeled \texttt{rimonly} selects nodes in the first fraction $f=0.40$ or $0.25$ of the already extracted full section's arc length, measured from its algorithmic start. It keeps projected points whose nearest selected node is strictly less than 3.0 file units away, re-extracts a curve, and interpolates 20 nodes including endpoints over normalized arc length $[0,\min(1,0.2/f)]$ of that new curve. It consults the complete vessel and does not certify an upper anatomical region.
+
+Sliding semilandmarks \cite{gunz2013} are not in the code. The distance is ordinary planar Procrustes distance to the group's mean, not an elastic distance between means. No power calculation justifies the group cutoffs of 8 and 15. The original Sue-ware output has no axis-angle validation against known vessel axes, curve self-intersection or cross-cavity audit, or measurement of overlap between M3's upper-height deformation and bin 1's arc-length window. These gaps restrict interpretation of both positive flags and the negative flare check; the negative check does not isolate a failure mechanism.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{What the stored profiles say about the chosen start}
+\label{sec:endpoints}
+
+The profile file from the full analysis stores, for each of the 917 clouds, the resampled section and the three dimensions. A file-level count of those stored fields, not a refit of the dispersion, shows that 461 clouds have start diameter less than half the stored maximum diameter. Among those 461, the median start radius is 5.05 file units. Across all 917 clouds the median start radius is 28.3 and the median maximum diameter is 127.4. One cloud, \texttt{DB\_No121O10K7}, has stored dimensions 232.9, 1{,}160.2, and 3{,}226.2. Its maximum diameter is 27.0 times the median maximum diameter of the other 61 members of DB/O10 (119.5). The same cloud and the same dimensions are present in the pilot profile file. The pilot file, counted with the same predicate, has 81 of 200 clouds below the half-maximum threshold, with median start radius 5.12 among those 81. The full-sample count is the one used below. The pilot count only confirms that the endpoint pattern was already in the subset.
+
+These counts do not by themselves say which geometric feature the tree selected. They do say that the field named rim is often a point near a 10-unit diameter on a vessel whose maximum diameter is several times larger. This is a diagnostic of an unvalidated start, not a geometric classification of each endpoint: the stored dimensions alone cannot certify which point is a rim. Size coefficients that use the start diameter inherit the same start.
+
+\paragraph{Separate known-axis CAD diagnostic.}
+A subsequent diagnostic used 36 noiseless point clouds from an open, zero-thickness conical-frustum side surface, each with 1{,}024 points. It crossed height/top-diameter ratios 0.25, 0.6, and 1.5; tilts $0^\circ$ and $37^\circ$; regular-grid and independent uniform sampling; and three fixed seeds. For ratios 0.25 and 0.6, grid axis errors were numerically near zero, while the stored independent-sampling errors ranged from $0.424^\circ$ to $0.903^\circ$ and from $1.846^\circ$ to $3.720^\circ$, respectively. At ratio 1.5, the taller frustum, grid errors were $90^\circ$ and independent-sampling errors ranged from $87.805^\circ$ to $88.969^\circ$. The least-variance principal direction therefore does not recover the rotation axis across this family. All cases nevertheless returned a profile, showing why a finite curve is not an axis-accuracy test. With the true axis and center supplied, the extraction still truncated the ends: at ratio 1.5 the grid profile endpoints each lay about 0.03981 CAD units from their true endpoints. This diagnostic is limited to one noiseless single-surface family; it does not identify erroneous axes among the 917 Sue-ware vessels or explain their endpoint pattern or scale anomaly.
+
+\subsection{Group dispersions}
+\label{sec:m1}
+
+Table~\ref{tab:casi} and Table~\ref{tab:base} give the stored point estimates for the 21 groups. All 189 stored group estimates and percentile intervals are transcribed in Tables S1--S4 of the accompanying supplementary manuscript, \texttt{paper\_supplementary.pdf}, with an exact CSV and the original JSON in the review-materials package. CASI intervals condition on a fixed fitted mean, EFD on fixed class PCA with a resampled group centroid, and CV on the stored dimensions. They are descriptive conditional intervals, not certified total measurement uncertainty. The whole-section index lies between 0.044 and 0.222. The scalar lies between 0.072 and 0.128. Bin-1 indexes lie between 0.048 and 0.125. Most maximum-diameter coefficients are between 0.074 and 0.256, while several start-diameter coefficients exceed 1. DB/O10 is the exception on the other two size coefficients: height 2.591 with interval $[0.155, 2.765]$, and maximum diameter 2.340 with interval $[0.096, 2.552]$. The point estimates are large and the intervals run from a small value to a larger one, which is the pattern expected when one stored dimension dominates a ratio and the bootstrap sometimes omits that vessel. The single-outline EFD distance for the same group is 0.170, inside the range of the other groups.
+
+\begingroup
+\small
+\begin{table}[!htbp]
+\centering
+\caption{Median normalized RMSD by group, the full analyzed sample. Bin 1, bin 2, and bin 3 are the arc-length fractions $[0,0.2]$, $[0.2,0.6]$, and $[0.6,1]$ from the chosen start. Scalar is the median across vessels of each vessel's unweighted three-bin average. Values are the stored point estimates, rounded to three decimals.}
+\label{tab:casi}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Group & $n$ & Section & Bin 1 & Bin 2 & Bin 3 & Scalar \\
+\midrule
+B/I25   &   8 & 0.157 & 0.081 & 0.125 & 0.045 & 0.086 \\
+B/K14   &  14 & 0.204 & 0.048 & 0.108 & 0.041 & 0.072 \\
+B/NN32  &  50 & 0.222 & 0.074 & 0.137 & 0.064 & 0.088 \\
+B/O10   & 111 & 0.195 & 0.076 & 0.131 & 0.067 & 0.097 \\
+DB/C2   &  44 & 0.105 & 0.066 & 0.095 & 0.074 & 0.083 \\
+DB/K14  &  11 & 0.180 & 0.089 & 0.104 & 0.064 & 0.081 \\
+DB/NN32 &  11 & 0.103 & 0.054 & 0.087 & 0.091 & 0.072 \\
+DB/O10  &  62 & 0.150 & 0.125 & 0.133 & 0.122 & 0.128 \\
+DBR/C2  &  14 & 0.081 & 0.079 & 0.081 & 0.073 & 0.080 \\
+DBR/I25 &  16 & 0.093 & 0.072 & 0.073 & 0.082 & 0.075 \\
+DBR/K14 &  10 & 0.082 & 0.082 & 0.079 & 0.080 & 0.081 \\
+DBR/K159 &  8 & 0.044 & 0.100 & 0.063 & 0.073 & 0.080 \\
+DBR/NN32 & 38 & 0.166 & 0.097 & 0.113 & 0.079 & 0.098 \\
+DBR/O10 &  68 & 0.154 & 0.075 & 0.137 & 0.083 & 0.096 \\
+DC/C2   &  46 & 0.179 & 0.075 & 0.108 & 0.059 & 0.081 \\
+DC/I25  &  34 & 0.200 & 0.097 & 0.105 & 0.053 & 0.086 \\
+DC/K14  &  16 & 0.112 & 0.081 & 0.118 & 0.087 & 0.097 \\
+DC/NN32 &  95 & 0.148 & 0.077 & 0.102 & 0.062 & 0.085 \\
+DC/O10  & 195 & 0.114 & 0.072 & 0.105 & 0.063 & 0.081 \\
+P/NN32  &  13 & 0.098 & 0.085 & 0.093 & 0.073 & 0.091 \\
+P/O10   &  41 & 0.087 & 0.084 & 0.086 & 0.063 & 0.086 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\endgroup
+
+\begin{table}[!htbp]
+\centering
+\caption{Size coefficients of variation (ratio, not percent) and the single-outline EFD distance, same groups and the same analysis as Table~\ref{tab:casi}. Start diameter is twice the radius of the chosen start.}
+\label{tab:base}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Group & $n$ & Start diam. & Height & Max.\ diam. & EFD \\
+\midrule
+B/I25   &   8 & 0.835 & 0.386 & 0.191 & 0.174 \\
+B/K14   &  14 & 0.715 & 0.182 & 0.074 & 0.163 \\
+B/NN32  &  50 & 0.760 & 0.264 & 0.139 & 0.205 \\
+B/O10   & 111 & 0.788 & 0.248 & 0.141 & 0.203 \\
+DB/C2   &  44 & 0.474 & 0.225 & 0.163 & 0.204 \\
+DB/K14  &  11 & 0.506 & 0.174 & 0.091 & 0.181 \\
+DB/NN32 &  11 & 0.456 & 0.170 & 0.148 & 0.136 \\
+DB/O10  &  62 & 0.481 & 2.591 & 2.340 & 0.170 \\
+DBR/C2  &  14 & 0.310 & 0.130 & 0.118 & 0.144 \\
+DBR/I25 &  16 & 0.372 & 0.156 & 0.181 & 0.166 \\
+DBR/K14 &  10 & 0.466 & 0.194 & 0.210 & 0.159 \\
+DBR/K159 &  8 & 0.107 & 0.211 & 0.096 & 0.096 \\
+DBR/NN32 & 38 & 0.606 & 0.201 & 0.201 & 0.171 \\
+DBR/O10 &  68 & 0.673 & 0.185 & 0.194 & 0.180 \\
+DC/C2   &  46 & 1.114 & 0.186 & 0.199 & 0.133 \\
+DC/I25  &  34 & 0.834 & 0.281 & 0.190 & 0.155 \\
+DC/K14  &  16 & 1.447 & 0.479 & 0.256 & 0.167 \\
+DC/NN32 &  95 & 1.202 & 0.336 & 0.218 & 0.135 \\
+DC/O10  & 195 & 1.240 & 0.350 & 0.228 & 0.154 \\
+P/NN32  &  13 & 1.199 & 0.216 & 0.160 & 0.155 \\
+P/O10   &  41 & 1.282 & 0.221 & 0.208 & 0.142 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Within-group log ratios}
+\label{sec:h1}
+
+Thirteen groups have at least 15 vessels. Table~\ref{tab:h1} gives the stored log ratio of the bin-1 median to the bin-3 median. Five intervals exclude 0: DC/C2, DC/NN32, DC/O10, DC/I25, and P/O10. All five point estimates are positive, so the bin-1 median exceeds the bin-3 median. The code flag is true because of these five rows. The other eight intervals include 0. No interval lies entirely below 0. There is no group in this table for which the first bin is reliably the less dispersed one.
+
+The positive direction is the opposite of a story in which the start of the section is more standardized than the end. Combined with Section~\ref{sec:endpoints}, it is also not evidence about rims. The flag stands as a description of this null and these bins. It does not show that the arc-length windows are forming stages.
+
+\begin{table}[t]
+\centering
+\caption{Stored log ratio of the bin-1 median to the bin-3 median, groups with $n\ge 15$. The interval is the stored bootstrap percentile interval. ``Excludes 0'' follows the code rule, either side.}
+\label{tab:h1}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Group & $n$ & Estimate & 2.5\% & 97.5\% & Excludes 0 \\
+\midrule
+B/O10    & 111 &  0.117 & $-0.057$ & 0.284 & no \\
+B/NN32   &  50 &  0.153 & $-0.096$ & 0.332 & no \\
+DB/C2    &  44 & $-0.108$ & $-0.410$ & 0.254 & no \\
+DB/O10   &  62 &  0.025 & $-0.084$ & 0.097 & no \\
+DBR/O10  &  68 & $-0.094$ & $-0.208$ & 0.038 & no \\
+DBR/I25  &  16 & $-0.129$ & $-0.564$ & 0.214 & no \\
+DBR/NN32 &  38 &  0.206 & $-0.071$ & 0.510 & no \\
+DC/C2    &  46 &  0.246 &  0.062 & 0.435 & yes \\
+DC/NN32  &  95 &  0.212 &  0.057 & 0.363 & yes \\
+DC/O10   & 195 &  0.133 &  0.012 & 0.310 & yes \\
+DC/K14   &  16 & $-0.062$ & $-0.339$ & 0.167 & no \\
+DC/I25   &  34 &  0.606 &  0.182 & 1.027 & yes \\
+P/O10    &  41 &  0.296 &  0.067 & 0.666 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Between-group contrasts}
+\label{sec:h2}
+
+In the original full-sample analysis, two pairs meet the separation rule, and both include DB/O10.
+
+For DB/C2 against DB/O10 ($n=44$ and $n=62$), the bin-1 difference is $-0.059$ with interval $[-0.078,-0.028]$ (stored $p=0$, stored $q=0$), and the bin-3 difference is $-0.048$ with interval $[-0.066,-0.032]$ (stored $p=0$, stored $q=0$). The bin-2 difference has stored $q=0.148$. The start-diameter coefficient difference has an interval that contains 0. The height and maximum-diameter differences are $-2.366$ and $-2.177$, and their intervals, $[-2.560,0.094]$ and $[-2.407,0.083]$, also contain 0. The EFD difference is $0.034$ with interval $[-0.010,0.082]$.
+
+For DB/NN32 against DB/O10 ($n=11$ and $n=62$), only bin 1 meets $q<0.05$: difference $-0.071$, interval $[-0.085,-0.016]$, stored $p=0.003$, stored $q=0.043$. Bin 2 has stored $q=0.167$ and bin 3 contains 0. The three size-coefficient intervals contain 0. The height and maximum-diameter point differences are $-2.421$ and $-2.192$. The EFD interval contains 0.
+
+The negative sign means the other group has the smaller bin index. DB/O10, the group that holds the 27-fold vessel, has the larger bin-1 index (0.125, against 0.066 and 0.054). The size-coefficient intervals contain 0 because they are wide, not because the point estimates agree. The anomalous scale can affect the unscaled Procrustes mean, its arc-length divisor, and the deviations of every group member. A median of those deviations does not protect the preceding mean fit. The targeted omission analysis in Section~\ref{sec:sensitivity} quantifies the resulting changes in pipeline outputs while retaining the original analysis above.
+
+Fourteen pairs are converse: a size coefficient or the EFD distance has an interval excluding 0, and no bin reaches $q<0.05$. They are B/K14--NN32 (maximum diameter); B/K14--O10 (height and maximum diameter); DB/C2--K14 (maximum diameter); DBR/C2--NN32 (all three size coefficients); DBR/I25--K159 (EFD); DBR/K14--K159 (start diameter); DC/C2--I25, DC/C2--K14, DC/C2--NN32, DC/C2--O10, and DC/K14--NN32 (height); DC/I25--K14 (start diameter and height); DC/I25--NN32 (start diameter); and DC/I25--O10 (all three size coefficients). Converse pairs outnumber separation pairs by 14 to 2. The separation rule is an existence count. It is not a statement that the bin index wins more often than the baselines, and it is not a statement that every setting has a positive net contrast.
+
+\subsection{Targeted single-record sensitivity}
+\label{sec:sensitivity}
+
+The record \texttt{DB\_No121O10K7} had already been identified by its extreme stored scale in the pilot review. Before the subsequent sensitivity analysis, its identity, group membership, comparison family, thresholds, bootstrap size, and seed were fixed. This is a targeted omission of a previously identified record, not a systematic leave-one-out analysis or an independent confirmation. No unit correction or measurement-error diagnosis has been established, and the record remains in the original results.
+
+Both variants use the archived profiles rather than re-extracting point clouds. The omission reduces DB/O10 from 62 to 61 vessels and the analyzed total from 905 to 904, while retaining all 21 groups, the same 38 pair comparisons, the 114-test bin-only Benjamini--Hochberg family, 2{,}000 bootstrap draws, and seed 20261006. The Procrustes fit is recomputed for the reduced group and the single-outline EFD PCA is refitted within class, as required by the original estimators. Within each variant, CASI bootstrap samples still use fixed fitted deviations and EFD bootstrap samples still use fixed class PCA scores with a resampled group centroid.
+
+No pair meets the joint H2 criterion after omission (0/38, compared with 2/38 in the original analysis). For DB/C2--O10, the bin-1 difference changes from $-0.05898$ to $-0.00767$ and its $q$ from the stored boundary value 0 to 0.951; the bin-3 $q$ also becomes 0.951. For DB/NN32--O10, the bin-1 $q$ changes from 0.04275 to 0.924. DB/O10's bin-1 estimate changes from 0.12503 to 0.07372 and its scalar from 0.12827 to 0.08759; the height and maximum-diameter CVs change from 2.59131 and 2.33985 to 0.18052 and 0.12673. Table S5 reports all nine DB/O10 estimates with their conditional intervals. The original tables are retained without substitution.
+
+The omitted-record analysis still contains three bin contrasts with $q<0.05$, all in bin 2 of DBR: I25--O10, K159--NN32, and K159--O10. Each also has a size or EFD contrast whose interval excludes zero, so none satisfies H2. The converse count is 15 rather than 14, with DBR/C2--O10 added. The implementations use a sequential random-number stream: changing sample size changes later bootstrap draws even under the same seed, and Benjamini--Hochberg adjustment is recalculated across the full family. Consequently, changes in intervals and classifications outside DB/O10 are not evidence of a physical effect of this record on other classes.
+
+The two original H2 pairs are therefore not robust to this specified single-record omission. The comparison quantifies changes in the fitted pipeline outputs but does not isolate the effects of the mean, divisor, PCA, resampling, and multiplicity adjustment. It establishes neither a general exclusion policy nor measurement validity, baseline equivalence, or archaeological interpretation. The original H1, deformation, and cut results remain as reported.
+
+\subsection{Design forks on a 60-vessel subset}
+\label{sec:m0}
+
+On the first 60 members of DC/O10, the Spearman correlation between the Procrustes deviation and the script's own square-root-velocity distance to the same Procrustes mean is 0.522 for the whole section and 0.289 for bin 1. Both are below the design's screen of 0.7. That screen was not derived in the design, and the elastic distance is the script's dynamic program, not a comparison of two elastic means. The correlations are reported. They do not choose a distance.
+
+The Spearman correlation between arc-length normalization and start-diameter normalization is 1 exactly, for both the section and bin 1. Both divisors are single scalars applied to a whole deviation vector, so the correlation is an identity. It is not empirical agreement of two normalizations. The rank correlation between the two stored aggregators of the three bins is 0.832 across the retained groups. On complete sections the three bins have the same number of vessels, so a weight proportional to that count is constant. The correlation compares two ways of averaging, not two sample-size weights.
+
+\subsection{Injected flare}
+\label{sec:m3}
+
+On all 195 members of DC/O10, the stored bin-1 indexes at amplitudes 0, 0.5, 1, 2, and 4 are 0.0718, 0.0730, 0.0720, 0.0706, and 0.0719. The Spearman correlation with amplitude is $-0.20$. The bin-3 correlation is $-0.60$. The largest relative change of the bin-3 index from its value at amplitude 0 is 1.07 percent, which is inside the 10 percent band written in the design. The bin-1 clause is not met. The check as a whole is not met. Figure~\ref{fig:m3} shows the four stored series. None increases monotonically with amplitude. The flare was defined so that vessels would differ at the top by an amount proportional to the amplitude. In this projection, and with this median, the stored bin-1 index stayed near 0.072.
+
+The stored baseline responses also give no increasing dose response. From amplitude 0 to 4, the start-diameter coefficient changes from 1.2403 to 1.2260 and the single-outline EFD distance from 0.15367 to 0.15049. The height coefficient stays at 0.34965 to the reported precision; the maximum-diameter coefficient changes from 0.22819 to 0.22795. These series are pipeline outputs, not independent validation against a known forming sequence.
+
+The pilot flare check is a different protocol and a different subset: two amplitudes on 10 members of B/K14, Spearman $-1$ on the first bin and $+1$ on the last, with a last-bin relative change of 9.9 percent. It is not a second measurement of Figure~\ref{fig:m3}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\textwidth,
+  height=7.2cm,
+  xlabel={Injected amplitude (file units)},
+  ylabel={Median normalized RMSD},
+  legend style={font=\small, at={(0.5,1.03)}, anchor=south},
+  legend columns=4,
+  xmin=-0.1, xmax=4.2,
+  ymin=0.04, ymax=0.14,
+  xtick={0,0.5,1,2,4},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot+[mark=*] coordinates {(0,0.114133) (0.5,0.113115) (1,0.114201) (2,0.114031) (4,0.113744)};
+\addlegendentry{Section}
+\addplot+[mark=square*] coordinates {(0,0.071811) (0.5,0.072967) (1,0.072021) (2,0.070553) (4,0.071867)};
+\addlegendentry{Bin 1}
+\addplot+[mark=triangle*] coordinates {(0,0.105246) (0.5,0.104131) (1,0.103250) (2,0.105987) (4,0.106190)};
+\addlegendentry{Bin 2}
+\addplot+[mark=diamond*] coordinates {(0,0.062874) (0.5,0.063500) (1,0.063545) (2,0.062714) (4,0.062698)};
+\addlegendentry{Bin 3}
+\end{axis}
+\end{tikzpicture}
+\caption{Flare check on DC/O10, $n=195$. The series show the five stored medians. They are not a refit. Bin 1 fails strict monotonicity with amplitude (Spearman $-0.20$).}
+\label{fig:m3}
+\end{figure}
+
+\subsection{Simulated cuts}
+\label{sec:m4}
+
+Table~\ref{tab:m4} gives the stored relative change from the complete-vessel medians on the same 195 clouds. All 195 remained computable in every row. A 50 percent azimuthal sector moves the section index by $-14.7\%$ and the bin-1 index by $-0.04\%$. A 30 percent sector moves them by $-18.5\%$ and $+6.5\%$. Because the section is a rotational projection, deleting an azimuthal sector thins the point cloud rather than removing a wall. These rows are a property of that projection. They are not a sherd result, and they are not offered as robustness.
+
+The rows labeled rim-only use the first 40 percent or 25 percent of full-section arc length from the selected start, the strictly less than 3.0-file-unit nearest-node rule, and re-extraction described above. The label is a code name, not a validated anatomical fragment designation. At a kept fraction of 0.40 the bin-1 index changes by $+30.1\%$. At 0.25 it changes by $+22.4\%$. Height and maximum diameter are not computable on those rows (the stored counts are 0). Start diameter has a stored computable count of 195 in every row. The field named \texttt{dgroup\_computable} is assigned true for sector cuts and false for rim-only cuts by a branch in the code; M4 does not compute an EFD distance or test its computability. The drifts are large enough that the bin-1 index on these cuts is not the same measurement as on the complete vessel. No equal-point control was stored.
+
+\begin{table}[t]
+\centering
+\caption{Stored relative change of the median normalized RMSD under simulated cuts, DC/O10, $n=195$. A blank cell was not stored for that cut. Positive means the cut index is higher than the complete-vessel index.}
+\label{tab:m4}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Cut & Fraction & Section & Bin 1 & Bin 2 & Bin 3 \\
+\midrule
+Sector   & 0.50 & $-14.7\%$ & $-0.04\%$ & $-4.1\%$ & $-0.2\%$ \\
+Sector   & 0.30 & $-18.5\%$ & $+6.5\%$  & $-4.4\%$ & $-4.4\%$ \\
+Rim-only & 0.40 &            & $+30.1\%$ &         &         \\
+Rim-only & 0.25 &            & $+22.4\%$ &         &         \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synthetic curves, kept separate}
+\label{sec:synthetic}
+
+The 13 August 2026 synthetic file records a monotone rise of its own index from 0.002367 at amplitude 0 to 0.015756 at amplitude 8, a maximum relative drift of 0.196 under retention down to 0.30, and two groups at 0.003593 with interval $[0.003358, 0.003899]$ and 0.009190 with interval $[0.007524, 0.010738]$. Those two intervals do not overlap. A rotation-residual claim in the README is not in the JSON and is not repeated here. The synthetic index lives between about 0.002 and 0.016. The Sue-ware bin indexes in Table~\ref{tab:casi} live between about 0.04 and 0.14. This round did not isolate the cause of that gap. The synthetic file is not evidence that the Sue-ware flare check should have been monotone, and the Sue-ware check in Section~\ref{sec:m3} was not.
+
+\section{Which cost belongs to which mechanism}
+\label{sec:value}
+
+The costs above are not a reason to discard every estimated quantity. Some attach to optional mechanisms, while extraction and scale fitting also affect the main descriptive table. The smaller claim is a reproducible description of stored pipeline outputs, subject to those shared measurement limitations. Keeping a stronger claim is not supported.
+
+\paragraph{Arc-length names and a log ratio against zero.}
+The cost of calling the three fractions rim, wall, and base, and of testing their log ratio against zero, is the endpoint pattern in Section~\ref{sec:endpoints} together with the unequal bin lengths and the separate divisors. The naming and null limitations block inference from these windows to forming stages. Independently, axis, path, and start errors can change both whole-section and bin outputs. Dropping anatomical names does not validate the extracted geometry. The descriptive goal here is to report within-group dispersion of the curves returned by this unvalidated pipeline, rather than validated archaeological form dispersion. The independent statement that remains is Table~\ref{tab:casi}, where 21 groups have a finite section index and three finite bin indexes, with the sample sizes shown. What does not remain is an attribution of the windows to forming stages. The five positive log ratios are a property of the coded null. They were not compared with a same-noise baseline, and that comparison is not filled in here. Whether the bins add anything beyond the section index was computable from the archived fields and was not part of the tested family. This study does not treat the untested comparison as a result.
+
+\paragraph{A superiority count against size ratios and one outline distance.}
+Both original H2 pairs involve DB/O10, whose size-coefficient intervals were estimated with the 27-fold record retained. The targeted omission reduces the H2 count from 2 to 0 while also changing CASI point estimates substantially. Thus the original existence result is sensitive to one previously identified record; it does not support a stable advantage over the baselines. The retained original and sensitivity counts are 2/38 and 0/38, with converse counts of 14 and 15. These comparisons use conditional bootstrap intervals and unequal inferential criteria for bins and baselines. A future assessment of incremental discrimination would require a justified scale policy, uncertainty estimates that include fitting, and a pre-specified equivalence margin for the baselines. The present sensitivity analysis supplies none of those validations and does not replace the original descriptive tables.
+
+\paragraph{An injected flare as a validity proof.}
+The cost of treating M3 as proof that the first bin tracks a rim change is the stored series. After the deformation had been rewritten so that the top of each vessel would move in proportion to the amplitude, the bin-1 index on 195 real clouds did not increase monotonically (Spearman $-0.20$). The last bin moved by at most 1.07 percent, so the numerical band on the untreated end is met and does not rescue the failed clause on the treated end. This cost belongs to using the flare as a validity proof for the present projection and median. The check is still worth keeping as a negative pipeline result: this projection did not turn that flare into a monotone first-bin index. The independent statement is the negative result, not a transferred claim about real workshops. No external ground truth, such as a vessel of known forming sequence, was included in the analysis. Coincidence between a height-deformation window and the arc-length bins was not measured on this file.
+
+\paragraph{Simulated cuts as a fragment method.}
+The cost of reading Table~\ref{tab:m4} as evidence on sherds is that the sector rows are azimuthal thinning of a rotational projection and the rim-only rows see the complete section. The rim-only relative changes, $+30.1\%$ and $+22.4\%$, are large. Height and maximum diameter disappear. That cost belongs entirely to the optional fragment mechanism. The condition under which a fragment claim would be worth making is a cut that does not consult the complete section, plus an equal-point control, on real sherds. Those runs were not done. No independent fragment benefit is claimed. The complete-vessel table does not depend on this mechanism and does not inherit its drifts.
+
+Taken together, the optional mechanisms do not each pay their way on this file. The section and bin indexes remain available as outputs for 21 groups, conditional on unvalidated extraction and unscreened scale fitting. Neither arithmetic computability nor withdrawal of the optional uses establishes measurement validity or independent methodological gain.
+
+\section{What this run does not cover}
+\label{sec:limits}
+
+Handmade and asymmetric vessels were not in the archive that was loaded. The Virtual Hampson collection was not delivered to this study, so no asymmetric-vessel result is reported. No other collection contributes to the reported estimates. Real sherds were not measured. File-name codes were not given a kiln or phase reading. The single-outline distance was not compared with the published 36-section implementation, and the two must not be given one name in a conclusion. Absolute comparisons with the August synthetic file are not on a common scale. Feature-line attribution was not tested. No absolute-dimension index was defined, and no aggregator for missing parts was defined. The targeted omission of \texttt{DB\_No121O10K7} is reported separately from the original full-sample analysis. It is not an exhaustive leave-one-out study. A geometric null for the log ratio and a test of bins against the whole section remain unexamined.
+
+The endpoint count and the 27.0 ratio are file-level reads of the archived dimensions. They are not a new dispersion model. Any later confirmatory estimate requires an independent validation analysis after the start of the section is defined without the present endpoint ambiguity, with the scale outlier's treatment fixed before the run, and on clouds that were not the pilot subset. Such validation is not available.
+
+\section{Conclusion}
+\label{sec:conc}
+
+On 917 public Sue-ware clouds the extraction procedure returns a section for every cloud and a median normalized form dispersion for 21 groups of at least eight vessels. These are stored outputs of an unvalidated extraction pipeline, and whole-section as well as bin values can change with axis, path, or start errors. The original coding raises the within-group flag and the between-group separation count, subject to the inferential limitations stated above. Five groups show a positive log ratio whose interval excludes zero, which means a more dispersed first bin, not a more standardized rim. Two pairs meet the separation count, both through the group that contains a 27-fold scale outlier, while 14 pairs meet the converse count. Omitting only the previously identified extreme-scale record eliminates both H2 pairs under the same joint rule (0/38; 15 converse pairs). This demonstrates sensitivity to that omission, without establishing that exclusion is a valid general policy. The injected flare does not move the first-bin index monotonically. Simulated rim-only cuts move it by about a quarter to a third. This run does not establish a net gain across the tested settings. The dispersion table describes the curves returned on this wheel-thrown file, conditional on the extraction heuristic, unscreened scale fitting, and fixed-fit bootstrap. It is not a validated archaeological measure of vessel form; the targeted omission changes the fitted estimates, but the contributions of mean fitting, normalization, and inference have not been isolated. It is not a confirmatory demonstration that a named-curve index detects forming stages, or group differences, that size coefficients and an outline distance do not.
+
+\section*{Data and code availability}
+The input collection is available under CC BY 4.0 from Zenodo record 18262381 \cite{tatsuda2026}. Supplementary review materials contain the analysis code, extracted profiles, numeric results, and exact unrounded interval tables. A separate sensitivity package supplies the fixed protocol, hash-identified inputs and code, complete outputs for both variants, and the CAD protocol and all 36 diagnostic cases. These materials have not been deposited in a public repository and have no public DOI or access URL. The input archive is not redistributed. The supplied code is the current implementation; the exact historical executed version was not retained, and the separate synthetic output has no verified execution environment.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

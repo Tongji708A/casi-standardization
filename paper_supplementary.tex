@@ -1,0 +1,224 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{microtype,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\title{R260814: supplementary stored intervals and review-materials inventory}
+\author{}
+\date{16 October 2026}
+\begin{document}
+\maketitle
+\section*{Scope and interpretation}
+Tables S1--S4 transcribe all 189 group estimates and stored 2.5th/97.5th bootstrap percentiles from the frozen full-run JSON. Display values are rounded to six decimals; the accompanying CSV preserves the JSON numbers. Tables S1--S4 retain the original results without recomputation or substitution. Table S5 separately transcribes the subsequently completed targeted single-record sensitivity analysis. The Sue-ware analysis used eight CPU workers and 2,000 bootstrap draws with Linux 5.15.0-119-generic, Python 3.11.16, NumPy 2.2.0, and SciPy 1.17.1. They describe curves from an unvalidated extraction heuristic, not validated archaeological form. The whole-section index is stored and is outside the tested contrasts. These tables do not contain a feature-line attribution, an absolute-dimension index, an aggregator for missing parts, or a Virtual Hampson result.
+
+CASI intervals resample fixed vessel deviations without refitting the unscaled Procrustes mean or its arc-length divisor. The scalar is the group median of each vessel's three-bin mean deviation. EFD intervals fix class PCA coordinates but recompute the sampled group centroid and mean distance at every resample; the closed outline is a self-written single-outline baseline, not published intravessel DGroup. CV intervals recompute the sample-standard-deviation/mean ratio from resampled stored dimensions. These are conditional intervals: extraction, calibration, and fit uncertainty are not fully represented, and group size varies. They do not establish equivalence or a net gain. The anomalous-scale vessel remains in DB/O10 in Tables S1--S4. Table S5 shows the fitted results with and without this record; omission affects both the baselines and CASI.
+
+In each cell the format is estimate [stored lower, stored upper]. Section and bin values are dimensionless. CV values are ratios, not percentages. File-name labels are descriptive and have no validated kiln or phase interpretation.
+
+\clearpage
+\section*{Table S1: Whole-section and scalar CASI}
+\begingroup
+\small
+\begin{longtable}{@{}lrrr@{}}
+\toprule
+Group & $n$ & Section & Scalar \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & Section & Scalar \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B/I25 & 8 & 0.157365 [0.128664, 0.281526] & 0.086079 [0.068333, 0.109111] \\
+B/K14 & 14 & 0.204179 [0.156222, 0.253166] & 0.072429 [0.061567, 0.086733] \\
+B/NN32 & 50 & 0.221767 [0.199929, 0.246750] & 0.087819 [0.077575, 0.103819] \\
+B/O10 & 111 & 0.195386 [0.185861, 0.203296] & 0.097323 [0.086606, 0.104436] \\
+DBR/C2 & 14 & 0.081127 [0.055238, 0.096510] & 0.080398 [0.065743, 0.117429] \\
+DBR/I25 & 16 & 0.093101 [0.066407, 0.118353] & 0.075260 [0.061731, 0.100836] \\
+DBR/K14 & 10 & 0.082211 [0.060541, 0.202637] & 0.081109 [0.064186, 0.132488] \\
+DBR/K159 & 8 & 0.044205 [0.038041, 0.084250] & 0.079697 [0.068865, 0.102846] \\
+DBR/NN32 & 38 & 0.165809 [0.139095, 0.195402] & 0.097507 [0.087270, 0.119139] \\
+DBR/O10 & 68 & 0.153712 [0.134436, 0.203103] & 0.096230 [0.086828, 0.110924] \\
+DB/C2 & 44 & 0.104900 [0.076727, 0.168535] & 0.083339 [0.069050, 0.097982] \\
+DB/K14 & 11 & 0.180024 [0.107508, 0.231668] & 0.080629 [0.073928, 0.126337] \\
+DB/NN32 & 11 & 0.103177 [0.082191, 0.133705] & 0.072496 [0.064278, 0.105023] \\
+DB/O10 & 62 & 0.149783 [0.146285, 0.157059] & 0.128271 [0.121366, 0.137551] \\
+DC/C2 & 46 & 0.179000 [0.156974, 0.201834] & 0.080783 [0.070009, 0.095681] \\
+DC/I25 & 34 & 0.199982 [0.174508, 0.214917] & 0.085824 [0.073806, 0.113659] \\
+DC/K14 & 16 & 0.112135 [0.100286, 0.178310] & 0.097120 [0.061956, 0.138351] \\
+DC/NN32 & 95 & 0.147965 [0.133640, 0.172566] & 0.085325 [0.078448, 0.095940] \\
+DC/O10 & 195 & 0.114133 [0.104167, 0.126253] & 0.081213 [0.076009, 0.087971] \\
+P/NN32 & 13 & 0.097932 [0.044186, 0.127540] & 0.091269 [0.059251, 0.112187] \\
+P/O10 & 41 & 0.087469 [0.070678, 0.107140] & 0.086492 [0.066153, 0.107329] \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\section*{Table S2: Three arc-length bin CASI outputs}
+\begingroup
+\small
+\begin{longtable}{@{}lrrrr@{}}
+\toprule
+Group & $n$ & Bin 1 & Bin 2 & Bin 3 \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & Bin 1 & Bin 2 & Bin 3 \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B/I25 & 8 & 0.081335 [0.052979, 0.125158] & 0.125217 [0.073200, 0.167130] & 0.044645 [0.036958, 0.118724] \\
+B/K14 & 14 & 0.048353 [0.038021, 0.062372] & 0.107540 [0.087100, 0.166217] & 0.040793 [0.024874, 0.074988] \\
+B/NN32 & 50 & 0.073981 [0.054597, 0.083755] & 0.136632 [0.114772, 0.156295] & 0.063512 [0.052849, 0.074840] \\
+B/O10 & 111 & 0.075640 [0.060742, 0.089244] & 0.131155 [0.120579, 0.141931] & 0.067291 [0.053555, 0.076232] \\
+DBR/C2 & 14 & 0.078595 [0.065571, 0.145715] & 0.080732 [0.066222, 0.100678] & 0.072667 [0.059914, 0.090139] \\
+DBR/I25 & 16 & 0.071828 [0.048128, 0.109702] & 0.073345 [0.059999, 0.109480] & 0.081726 [0.067140, 0.118367] \\
+DBR/K14 & 10 & 0.082416 [0.055096, 0.106315] & 0.079390 [0.064836, 0.158826] & 0.080095 [0.052714, 0.117325] \\
+DBR/K159 & 8 & 0.100370 [0.077544, 0.125077] & 0.062801 [0.047570, 0.083268] & 0.073202 [0.062222, 0.123528] \\
+DBR/NN32 & 38 & 0.097197 [0.075514, 0.116531] & 0.112801 [0.105268, 0.152081] & 0.079069 [0.060993, 0.099124] \\
+DBR/O10 & 68 & 0.075127 [0.066026, 0.086744] & 0.136515 [0.119870, 0.149302] & 0.082508 [0.075393, 0.092056] \\
+DB/C2 & 44 & 0.066048 [0.048845, 0.092435] & 0.095221 [0.077015, 0.127759] & 0.073603 [0.060421, 0.086552] \\
+DB/K14 & 11 & 0.089423 [0.061353, 0.160395] & 0.104353 [0.065240, 0.122817] & 0.063971 [0.052567, 0.095733] \\
+DB/NN32 & 11 & 0.053803 [0.042788, 0.103475] & 0.087223 [0.059577, 0.097563] & 0.090563 [0.059667, 0.149820] \\
+DB/O10 & 62 & 0.125025 [0.111178, 0.131237] & 0.133139 [0.123331, 0.141352] & 0.121951 [0.109473, 0.134235] \\
+DC/C2 & 46 & 0.074967 [0.062377, 0.095049] & 0.108464 [0.098864, 0.117867] & 0.058643 [0.045671, 0.079964] \\
+DC/I25 & 34 & 0.096890 [0.081021, 0.128429] & 0.105012 [0.096666, 0.116966] & 0.052878 [0.031664, 0.084341] \\
+DC/K14 & 16 & 0.081296 [0.050037, 0.140449] & 0.118349 [0.093828, 0.142491] & 0.086537 [0.052614, 0.123565] \\
+DC/NN32 & 95 & 0.076822 [0.070583, 0.089841] & 0.101679 [0.095626, 0.112837] & 0.062151 [0.051322, 0.074304] \\
+DC/O10 & 195 & 0.071811 [0.063108, 0.086084] & 0.105246 [0.099730, 0.110711] & 0.062874 [0.053015, 0.070074] \\
+P/NN32 & 13 & 0.084942 [0.059863, 0.112075] & 0.092587 [0.055021, 0.107020] & 0.073449 [0.026305, 0.128678] \\
+P/O10 & 41 & 0.084225 [0.063776, 0.124927] & 0.085813 [0.073718, 0.104132] & 0.062654 [0.050343, 0.085535] \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\section*{Table S3: Stored size coefficients of variation}
+\begingroup
+\small
+\begin{longtable}{@{}lrrrr@{}}
+\toprule
+Group & $n$ & Start diameter & Height & Maximum diameter \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & Start diameter & Height & Maximum diameter \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B/I25 & 8 & 0.834701 [0.416745, 1.307890] & 0.386462 [0.104341, 0.491175] & 0.190741 [0.073046, 0.249994] \\
+B/K14 & 14 & 0.714866 [0.402585, 1.117452] & 0.181764 [0.127707, 0.217761] & 0.074476 [0.054658, 0.088438] \\
+B/NN32 & 50 & 0.760186 [0.597016, 0.938148] & 0.263893 [0.170077, 0.353424] & 0.139273 [0.088500, 0.185220] \\
+B/O10 & 111 & 0.787936 [0.677083, 0.904059] & 0.248002 [0.216181, 0.276223] & 0.141425 [0.116217, 0.164104] \\
+DBR/C2 & 14 & 0.309694 [0.091400, 0.516343] & 0.130257 [0.086027, 0.159996] & 0.118262 [0.073227, 0.152245] \\
+DBR/I25 & 16 & 0.371748 [0.098333, 0.615958] & 0.155797 [0.117194, 0.174872] & 0.180604 [0.102014, 0.232207] \\
+DBR/K14 & 10 & 0.466009 [0.169985, 0.754730] & 0.193688 [0.097537, 0.252818] & 0.209887 [0.098443, 0.276701] \\
+DBR/K159 & 8 & 0.106811 [0.053495, 0.129674] & 0.210958 [0.037291, 0.275113] & 0.095862 [0.045106, 0.126234] \\
+DBR/NN32 & 38 & 0.605673 [0.424601, 0.788544] & 0.200746 [0.139856, 0.241413] & 0.201051 [0.144610, 0.245829] \\
+DBR/O10 & 68 & 0.672925 [0.540321, 0.819458] & 0.185418 [0.142411, 0.222213] & 0.194480 [0.151278, 0.229391] \\
+DB/C2 & 44 & 0.473820 [0.325593, 0.623974] & 0.225049 [0.161216, 0.278909] & 0.163310 [0.114984, 0.203611] \\
+DB/K14 & 11 & 0.505510 [0.156908, 0.863221] & 0.174080 [0.103931, 0.227013] & 0.091269 [0.061007, 0.105220] \\
+DB/NN32 & 11 & 0.456417 [0.078637, 0.823467] & 0.170226 [0.093439, 0.225615] & 0.148210 [0.060192, 0.200615] \\
+DB/O10 & 62 & 0.480975 [0.351377, 0.605613] & 2.591314 [0.155147, 2.765003] & 2.339846 [0.096388, 2.552030] \\
+DC/C2 & 46 & 1.114091 [0.894608, 1.359976] & 0.185527 [0.138855, 0.224410] & 0.199467 [0.143563, 0.246799] \\
+DC/I25 & 34 & 0.833618 [0.622456, 1.068504] & 0.280948 [0.228790, 0.322566] & 0.189626 [0.152517, 0.217583] \\
+DC/K14 & 16 & 1.446883 [0.953318, 2.008330] & 0.479002 [0.347937, 0.565280] & 0.255524 [0.174699, 0.302787] \\
+DC/NN32 & 95 & 1.201518 [1.016236, 1.401308] & 0.335563 [0.284187, 0.380151] & 0.218048 [0.181688, 0.251111] \\
+DC/O10 & 195 & 1.240285 [1.122775, 1.364848] & 0.349652 [0.309125, 0.388268] & 0.228188 [0.202785, 0.256200] \\
+P/NN32 & 13 & 1.199252 [0.660789, 1.527679] & 0.216254 [0.117703, 0.288701] & 0.160325 [0.094352, 0.205373] \\
+P/O10 & 41 & 1.282073 [1.043602, 1.507420] & 0.220794 [0.167261, 0.266756] & 0.208331 [0.168452, 0.241873] \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\section*{Table S4: Single-outline EFD group dispersion}
+\begingroup
+\small
+\begin{longtable}{@{}lrr@{}}
+\toprule
+Group & $n$ & EFD distance \\
+\midrule
+\endfirsthead
+\toprule
+Group & $n$ & EFD distance \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B/I25 & 8 & 0.173822 [0.090390, 0.243311] \\
+B/K14 & 14 & 0.162651 [0.099342, 0.205930] \\
+B/NN32 & 50 & 0.204580 [0.174320, 0.224716] \\
+B/O10 & 111 & 0.203324 [0.184681, 0.217563] \\
+DBR/C2 & 14 & 0.143713 [0.090784, 0.179474] \\
+DBR/I25 & 16 & 0.165846 [0.123597, 0.199165] \\
+DBR/K14 & 10 & 0.159150 [0.074061, 0.220242] \\
+DBR/K159 & 8 & 0.095930 [0.053736, 0.121590] \\
+DBR/NN32 & 38 & 0.171241 [0.139903, 0.198739] \\
+DBR/O10 & 68 & 0.180109 [0.155720, 0.200908] \\
+DB/C2 & 44 & 0.204491 [0.164273, 0.241050] \\
+DB/K14 & 11 & 0.180912 [0.100761, 0.230899] \\
+DB/NN32 & 11 & 0.136101 [0.075156, 0.199777] \\
+DB/O10 & 62 & 0.170340 [0.144295, 0.192077] \\
+DC/C2 & 46 & 0.133468 [0.111628, 0.150035] \\
+DC/I25 & 34 & 0.154862 [0.124253, 0.181159] \\
+DC/K14 & 16 & 0.166547 [0.119767, 0.198047] \\
+DC/NN32 & 95 & 0.134668 [0.115702, 0.152428] \\
+DC/O10 & 195 & 0.154329 [0.142316, 0.165690] \\
+P/NN32 & 13 & 0.154729 [0.102756, 0.193275] \\
+P/O10 & 41 & 0.142282 [0.113940, 0.171691] \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\section*{Table S5: Targeted single-record sensitivity}
+The additional analysis fixes the previously identified record \texttt{DB\_No121O10K7} as its only omission. The original data and Tables S1--S4 are retained. The two variants use the archived curves, 21 fixed groups (except for this omission), 38 comparisons, 114 bin tests in the same Benjamini--Hochberg family, 2,000 bootstrap draws, and seed 20261006. DB/O10 has 62 vessels in the included variant and 61 in the omitted variant. This is an exploratory influence analysis, not a validated correction of the record's units or a general outlier-removal rule.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+DB/O10 measure & Included: estimate [interval] & Omitted: estimate [interval] \\
+\midrule
+Section & 0.149783 [0.146285, 0.157059] & 0.112403 [0.105532, 0.120097] \\
+Bin 1 & 0.125025 [0.111178, 0.131237] & 0.073717 [0.061400, 0.091277] \\
+Bin 2 & 0.133139 [0.123331, 0.141352] & 0.108547 [0.095803, 0.134869] \\
+Bin 3 & 0.121951 [0.109473, 0.134235] & 0.071730 [0.058368, 0.088021] \\
+Scalar & 0.128271 [0.121366, 0.137551] & 0.087589 [0.078745, 0.097114] \\
+Start-diameter CV & 0.480975 [0.351377, 0.605613] & 0.459011 [0.328790, 0.579728] \\
+Height CV & 2.591314 [0.155147, 2.765003] & 0.180525 [0.145476, 0.215624] \\
+Maximum-diameter CV & 2.339846 [0.096388, 2.552030] & 0.126730 [0.091038, 0.165039] \\
+Single-outline EFD & 0.170340 [0.144295, 0.192077] & 0.167105 [0.141910, 0.188465] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The DB class retains six EFD principal components in each variant. The Procrustes fit and class-level EFD PCA are recomputed between variants. Within each variant, the bootstrap retains the conditional fixed-fit limitations described above. The included variant reproduces every original M1 field, PCA dimension, and M2 field, including the 114 bin $p/q$ values and both pair classifications, within relative tolerance $10^{-9}$ and absolute tolerance $10^{-12}$. This verifies calculations from the archived curves, not the historical point-cloud extraction or executed source version.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Original H2 pair & Bin & Included $q$ & Omitted $q$ \\
+\midrule
+DB/C2--O10 & 1 & 0.000000 & 0.951382 \\
+DB/C2--O10 & 3 & 0.000000 & 0.951382 \\
+DB/NN32--O10 & 1 & 0.042750 & 0.924000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No pair meets the joint H2 condition after omission (2/38 becomes 0/38). Three bin-2 contrasts still have $q<0.05$: DBR/I25--O10, DBR/K159--NN32, and DBR/K159--O10; each also has a detectable baseline contrast. The converse count changes from 14 to 15, adding DBR/C2--O10. The same seed does not give identical resamples after sample size changes in the sequential random-number stream, and all 114 bin tests enter the recalculated adjustment. Changes outside DB/O10 therefore do not identify a physical effect of the omitted record on other classes. Stored zero $p/q$ values retain the original boundary-value interpretation.
+
+The complete machine-readable result preserves both variants, all 21 group summaries and all 38 pair contrasts for each, the input and code hashes, and the downstream reproduction checks. The original H1, M3, and M4 results are not replaced. This analysis neither repairs the extraction nor establishes anatomical bins, an equivalence margin, or confirmatory validity.
+
+\clearpage
+\section*{Data and code availability}
+The Sue-ware input is the CC BY 4.0 supplement in Zenodo record 18262381, file \path{ceramicnet-supplement-v1.0.7.zip}. Supplementary review materials contain the current implementation, extracted profiles, full numeric results, and exact interval tables. The original complete result includes all H1 intervals, M2 contrasts and stored p/q values, and M0/M3/M4 outputs. The accompanying sensitivity package contains the fixed protocol, code, all six hash-identified input files, and the complete two-variant output summarized in Table S5. It also includes the known-axis CAD protocol, driver, source implementation, and all 36 formal case records; these diagnostics do not provide real-vessel axis labels. These materials have not been publicly deposited and have no public DOI or access URL; the original input archive is not redistributed.
+
+The pilot preceded the revision to the flare function in the supplied implementation. The historical executed source version was not retained, so a checksum of the current implementation cannot establish that it is the version used for the historical results. The separate synthetic output has no verified execution environment. These limitations constrain exact historical reproduction and remain distinct from the exploratory statistical limitations described in the manuscript.
+
+\end{document}

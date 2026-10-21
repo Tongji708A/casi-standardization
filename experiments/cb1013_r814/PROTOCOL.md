@@ -1,0 +1,2 @@
+# 冻结单件尺度敏感性实现约束
+只剔除DB_No121O10K7，分组固定；归档profiles只有完整profile与dims，使用逐字节固定的原segments恢复三段，不从原始点云重新提取。RNG顺序必须保留group_tables -> H1消耗 -> contrasts -> DGroup对比，H1结果仅为保持原随机流，不替换原结论。所有38对、114 CASI检验的BH家族保持；子集重估同class DGroup PCA会影响DB类的坐标，此为原估计量定义所需，并列报告。smoke20 bootstrap只验工程；正式2000 seed20261006。原始正式含目标基线必须复现后才解释剔除差异。
