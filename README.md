@@ -1,39 +1,35 @@
-# CASI standardization materials — R260814
+# Curve-Anchored Standardization Index (CASI): Replication Archive
 
-Supporting materials for the CASI (Curve-Anchored Standardization Index) standardization working paper: main + supplementary TeX/PDF, bibliography, analysis code/scripts, and experiment inputs used in the review package.
+[![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**Working-paper id:** R260814 (`R260814-casi-standardization` on the authors' NAS CodeBase).
+Replication code, sensitivity experiments, bibliography, and manuscript sources for the **Curve-Anchored Standardization Index (CASI)** quantitative morphometrics study.
 
-## License
+---
 
-- Text / PDF: **CC-BY-4.0** (proposed; confirm at submit).
-- Code: **MIT** unless a file states otherwise.
+## Repository Structure
 
-## Contents
+- `paper_main.tex` / `paper_main.pdf` - Main manuscript source and compiled PDF
+- `paper_supplementary.tex` / `paper_supplementary.pdf` - Supplementary material
+- `refs.bib` - Complete BibTeX bibliography
+- `code/` - CASI reference implementation (Python and R), Sue-ware morphometric pipeline (`code/exp_sue/casi_sue.py`), 3D vessel profile utilities, and public comparative OBJ samples
+- `scripts/experiments/` - Batch evaluation drivers and summary table generators
+- `experiments/cb1013_r814/` - Sensitivity and CAD profile-recovery benchmark inputs (`PROTOCOL.md`)
 
-- `paper_main.tex` / `paper_main.pdf` — manuscript
-- `paper_supplementary.tex` / `paper_supplementary.pdf` — supplement
-- `refs.bib` — bibliography
-- `code/` — CASI prototype (Python/R), Sue-ware analysis script, alt 3D pottery utilities and public Native-American OBJ samples used for alt-data checks
-- `scripts/experiments/` — experiment helpers and 2026-10-18 ledger wave
-- `experiments/cb1013_r814/` — CodeBuddy 2026-10-13 sensitivity/CAD recovery package inputs
+## External Public Dataset
 
-## Not included (on purpose)
+The Sue-ware raw input archive (Tatsuda et al., Zenodo record **18262381**, `ceramicnet-supplement-v1.0.7.zip`, CC BY 4.0) is obtained directly from its upstream Zenodo record rather than mirrored in this Git repository.
 
-- The Sue-ware **input** archive (Tatsuda et al. Zenodo record **18262381**, `ceramicnet-supplement-v1.0.7.zip`, CC BY 4.0) is **not redistributed** here; obtain it from the original Zenodo record.
-- No credentials, private keys, or provider-restricted raw expert annotations.
-- Original review zip from 2026-10-10 was absent from the source tree at deposit time and is not fabricated.
+## Quick Reproduction
 
-## How to reproduce (high level)
+1. Download `ceramicnet-supplement-v1.0.7.zip` from [Zenodo record 18262381](https://zenodo.org/records/18262381) and verify its checksum as documented in the manuscript Methods section.
+2. Run the primary pipeline using Python 3.11+ (`numpy`, `scipy`):
+   ```bash
+   python code/exp_sue/casi_sue.py
+   ```
+3. For sensitivity and profile-recovery experiments, follow `experiments/cb1013_r814/PROTOCOL.md`.
 
-1. Obtain the Sue-ware zip from Zenodo 18262381; verify md5 against the design note in the working paper.
-2. Use `code/exp_sue/casi_sue.py` (Python 3.11+, NumPy, SciPy) for the main pipeline; see manuscript Methods and `experiments/cb1013_r814/PROTOCOL.md` for sensitivity/CAD recovery.
-3. Seeds / worker counts are documented in the manuscript and job metadata where retained.
+## Licensing
 
-## Citation / release
-
-Public archive intended under GitHub org **Tongji708A**, repository **casi-standardization**, release tag **v1.0** (Hao decision 2026-10-21; Zenodo deposit path dropped).
-
-Creators: Hao Xu (corresponding; affiliation at submit).
-
-Keywords: archaeology, morphometrics, CASI, standardization, reproducibility.
+- **Software & scripts**: MIT License (see [`LICENSE`](LICENSE))
+- **Manuscript text & figures**: Creative Commons Attribution 4.0 International (`CC-BY-4.0`)
