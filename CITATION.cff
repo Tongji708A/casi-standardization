@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the CASI software or replication scripts, please cite as below."
+title: "Curve-Anchored Standardization Index (CASI): Replication Archive"
+type: software
+authors:
+  - family-names: Xu
+    given-names: Hao
+    orcid: "https://orcid.org/0000-0001-7237-7905"
+    affiliation: "Tongji University"
+license: MIT
+repository-code: "https://github.com/Tongji708A/casi-standardization"
+keywords:
+  - morphometrics
+  - standardization
+  - computational archaeology
+  - reproducibility
